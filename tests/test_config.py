@@ -1,5 +1,6 @@
 import unittest
 import os
+import yaml
 from prometheus_pgbouncer_exporter.config import *
 
 CURR_DIR=os.path.dirname(os.path.realpath(__file__))
@@ -15,6 +16,12 @@ class TestConfig(unittest.TestCase):
 
         with self.assertRaises(Exception):
             config.read("/path/to/none.yml")
+
+    def testReadShouldRejectPythonTags(self):
+        config = Config()
+
+        with self.assertRaises(yaml.YAMLError):
+            config.read(CURR_DIR + "/fixtures/config-with-python-tag.yml")
 
     def testReadShouldSupportAnEmptyConfigFile(self):
         config = Config()

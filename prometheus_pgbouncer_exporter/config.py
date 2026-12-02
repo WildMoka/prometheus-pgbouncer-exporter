@@ -43,13 +43,14 @@ class Config():
 
             return re.sub(ENV_VAR_REPLACER_PATTERN, env_var_single_replace, value)
 
-        yaml.add_implicit_resolver("!envvarreplacer", ENV_VAR_MATCHER_PATTERN)
-        yaml.add_constructor('!envvarreplacer', env_var_multi_replacer)
+        # Register on SafeLoader explicitly: without Loader=, these skip SafeLoader, which safe_load uses
+        yaml.add_implicit_resolver("!envvarreplacer", ENV_VAR_MATCHER_PATTERN, Loader=yaml.SafeLoader)
+        yaml.add_constructor('!envvarreplacer', env_var_multi_replacer, Loader=yaml.SafeLoader)
 
         # Read file
         try:
             stream = open(filepath, "r")
-            self.config = yaml.load(stream, Loader=yaml.FullLoader)
+            self.config = yaml.safe_load(stream)
 
             # Handle an empty configuration file
             if not self.config:

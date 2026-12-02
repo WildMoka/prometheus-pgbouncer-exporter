@@ -1,5 +1,10 @@
 # Changelog
 
+### 2.1.2+3 (2026-12-02)
+
+- Parse config with `yaml.safe_load` (SafeLoader) instead of FullLoader; python YAML tags are now rejected
+- Includes 2.1.2+2: `psycopg2` upgraded to 2.9.10
+
 ### 2.1.2+1 (2024-02-28)
 
 - Version bump from original repository
